@@ -1,0 +1,125 @@
+.journal-content {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.journal-mood-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-3);
+}
+
+.journal-mood-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--color-border-light);
+  background: var(--glass-surface-soft);
+  cursor: pointer;
+  transition: all var(--transition-spring);
+}
+
+.journal-mood-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.journal-mood-card.selected {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+.journal-mood-emoji {
+  font-size: 2rem;
+  transition: transform var(--transition-spring);
+}
+
+.journal-mood-card.selected .journal-mood-emoji {
+  transform: scale(1.15);
+}
+
+.journal-mood-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.journal-star-rating {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.journal-star-btn {
+  padding: var(--space-1);
+  color: var(--color-border);
+  transition: all var(--transition-fast);
+  border-radius: var(--radius-sm);
+}
+
+.journal-star-btn:hover {
+  color: var(--color-accent);
+  transform: scale(1.1);
+}
+
+.journal-star-btn.active {
+  color: var(--color-accent);
+}
+
+.journal-saved-state {
+  text-align: center;
+  padding: var(--space-6) 0;
+}
+
+.journal-saved-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--color-primary-transparent);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-4);
+}
+
+.journal-ai-result {
+  background: var(--glass-surface-soft);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  text-align: left;
+}
+
+.journal-past-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  cursor: pointer;
+  padding: 0;
+}
+
+.journal-past-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--glass-surface-soft);
+  border: 1px solid var(--glass-border);
+}
+
+@media (max-width: 480px) {
+  .journal-mood-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .journal-mood-emoji {
+    font-size: 1.5rem;
+  }
+}

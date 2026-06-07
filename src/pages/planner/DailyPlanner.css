@@ -1,0 +1,76 @@
+.planner-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.planner-main {
+  min-width: 0;
+}
+
+.planner-sidebar {
+  position: sticky;
+  top: calc(var(--navbar-height) + var(--space-8));
+}
+
+.planner-task-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: all var(--transition-fast);
+}
+
+.planner-task-item:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.planner-task-item.done {
+  opacity: 0.6;
+  background-color: var(--color-primary-transparent);
+  border-color: var(--color-primary);
+}
+
+.planner-check {
+  color: var(--color-text-tertiary);
+  transition: color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.planner-check:hover {
+  color: var(--color-primary);
+}
+
+.planner-strike {
+  text-decoration: line-through;
+  color: var(--color-text-tertiary);
+}
+
+.planner-weather {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.planner-weather-icon {
+  width: 56px;
+  height: 56px;
+}
+
+@media (max-width: 768px) {
+  .planner-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .planner-sidebar {
+    position: static;
+  }
+}

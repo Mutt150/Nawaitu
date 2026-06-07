@@ -1,0 +1,85 @@
+.goals-challenge {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(var(--color-primary-rgb), 0.12), rgba(var(--color-secondary-rgb), 0.09)),
+    var(--glass-surface);
+  color: var(--color-text);
+  border: 1px solid var(--glass-border);
+}
+
+.goals-challenge::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-secondary));
+}
+
+.goals-challenge .flex.items-center.gap-2 {
+  color: var(--color-primary);
+}
+
+.goals-challenge h3 {
+  color: var(--color-text);
+}
+
+.goals-challenge-desc {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.goals-ai-tag {
+  color: var(--color-primary);
+  background: var(--color-primary-transparent);
+  font-size: 0.625rem;
+}
+
+.goals-xp-reward {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-accent);
+  font-weight: 800;
+}
+
+.goals-challenge-action {
+  color: white;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  box-shadow: 0 10px 22px rgba(var(--color-primary-rgb), 0.16);
+}
+
+.goals-challenge-action:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(var(--color-primary-rgb), 0.20);
+}
+
+.goals-challenge-action:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.goals-challenge-inner {
+  padding: var(--space-2) 0;
+}
+
+.goals-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.goals-card {
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .goals-card .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

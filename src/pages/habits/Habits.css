@@ -1,0 +1,342 @@
+/* ========================================
+   Habits Page - Specific Styles
+   ======================================== */
+
+/* ---- Progress Summary ---- */
+.habits-progress-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.habits-progress-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background: conic-gradient(
+    var(--color-primary) calc(var(--progress) * 1%),
+    var(--color-surface-active) 0
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.habits-progress-ring-inner {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--glass-surface-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.875rem;
+  color: var(--color-primary);
+}
+
+/* ---- Category Filter Pills ---- */
+.habits-filter-bar {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.habits-filter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.habits-filter-pill {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 1px solid var(--color-border);
+  background: var(--glass-surface-soft);
+  color: var(--color-text-secondary);
+}
+
+.habits-filter-pill:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: var(--color-primary-transparent);
+}
+
+.habits-filter-pill.active {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+/* ---- Habit Item ---- */
+.habit-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  background: var(--glass-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-left: 4px solid transparent;
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.habit-item:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.habit-item.completed {
+  border-left-color: var(--color-primary);
+}
+
+.habit-item.completed .habit-item-title {
+  color: var(--color-text-tertiary);
+  text-decoration: line-through;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 2px;
+}
+
+.habit-item-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--glass-surface-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.375rem;
+  flex-shrink: 0;
+  transition: transform var(--transition-spring);
+}
+
+.habit-item:hover .habit-item-icon {
+  transform: scale(1.08);
+}
+
+.habit-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.habit-item-title {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+  transition: all var(--transition-base);
+}
+
+.habit-item-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.habit-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+/* ---- Actions Menu ---- */
+.habit-actions-wrapper {
+  position: relative;
+}
+
+.habit-actions-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: var(--space-2);
+  background: var(--glass-surface-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: 20;
+  min-width: 160px;
+  padding: var(--space-2);
+  animation: slideUp 0.12s ease-out;
+}
+
+.habit-actions-menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.habit-actions-menu button:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.habit-actions-menu button.danger {
+  color: var(--color-danger);
+}
+
+.habit-actions-menu button.danger:hover {
+  background-color: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+/* ---- Emoji Picker Grid ---- */
+.emoji-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: var(--space-2);
+}
+
+.emoji-picker-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  font-size: 1.375rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  border: 2px solid transparent;
+  background: var(--glass-surface-soft);
+}
+
+.emoji-picker-btn:hover {
+  transform: scale(1.15);
+  background-color: var(--color-primary-transparent);
+}
+
+.emoji-picker-btn.selected {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-transparent);
+  transform: scale(1.1);
+}
+
+/* ---- Form Group inside modal ---- */
+.habit-form-group {
+  margin-bottom: var(--space-5);
+}
+
+.habit-form-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---- Delete Confirmation ---- */
+.delete-confirm-text {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-2);
+}
+
+.delete-confirm-name {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* ---- Habits List ---- */
+.habits-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .habit-item {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .habit-item-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1.125rem;
+  }
+
+  .emoji-picker-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .emoji-picker-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .emoji-picker-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  
+  .habit-item-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+}
+
+/* Fixes for main layout responsiveness on mobile */
+@media (max-width: 640px) {
+  .page-header.flex {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: var(--space-4);
+  }
+
+  .page-header.flex > button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .habits-progress-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .habits-progress-summary > .flex-1 {
+    width: 100%;
+  }
+
+  .habits-progress-ring {
+    width: 56px;
+    height: 56px;
+  }
+
+  .habits-progress-ring-inner {
+    width: 42px;
+    height: 42px;
+    font-size: 0.8rem;
+  }
+}

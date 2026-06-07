@@ -1,0 +1,376 @@
+.gamification-page {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.gamification-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.gamification-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-primary);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.growth-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-6);
+  margin-bottom: var(--space-5);
+  background:
+    linear-gradient(135deg, rgba(var(--color-primary-rgb), 0.17), rgba(var(--color-secondary-rgb), 0.10) 58%, rgba(var(--color-accent-rgb), 0.12)),
+    var(--glass-surface);
+}
+
+.growth-level-orb {
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  border-radius: 30px;
+  color: white;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  box-shadow: 0 18px 34px rgba(var(--color-primary-rgb), 0.20);
+}
+
+.growth-level-orb span {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.growth-level-orb strong {
+  color: white;
+  font-size: 3rem;
+  line-height: 0.92;
+}
+
+.growth-hero-copy h2 {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: 2rem;
+}
+
+.growth-hero-copy p {
+  max-width: 620px;
+  color: var(--color-text-secondary);
+  font-size: 0.94rem;
+}
+
+.growth-progress {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 620px;
+  margin-top: var(--space-5);
+}
+
+.growth-progress span {
+  color: var(--color-text-tertiary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.growth-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.growth-summary-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 98px;
+}
+
+.growth-summary-card svg {
+  color: var(--color-primary);
+}
+
+.growth-summary-card strong,
+.growth-summary-card span {
+  display: block;
+}
+
+.growth-summary-card strong {
+  color: var(--color-text);
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.growth-summary-card span {
+  color: var(--color-text-tertiary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.daily-quest-card,
+.growth-detail-grid,
+.badge-garden-card {
+  margin-top: var(--space-5);
+}
+
+.daily-quest-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.daily-quest-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 78px;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--glass-surface-soft);
+  border: 1px solid var(--glass-border);
+  transition: all var(--transition-fast);
+}
+
+.daily-quest-row:hover {
+  transform: translateY(-1px);
+  border-color: rgba(var(--color-primary-rgb), 0.24);
+}
+
+.daily-quest-row.done {
+  background: rgba(var(--color-primary-rgb), 0.10);
+  border-color: rgba(var(--color-primary-rgb), 0.22);
+}
+
+.daily-quest-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  color: var(--color-primary);
+  background: var(--color-primary-transparent);
+}
+
+.daily-quest-row strong,
+.daily-quest-row span {
+  display: block;
+}
+
+.daily-quest-row strong {
+  color: var(--color-text);
+  font-size: 0.94rem;
+}
+
+.daily-quest-row span {
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+}
+
+.daily-quest-reward {
+  color: var(--color-accent);
+  font-size: 0.82rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.growth-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.level-path-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.level-path-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 62px;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.level-path-row.active {
+  background: rgba(var(--color-primary-rgb), 0.10);
+  border-color: rgba(var(--color-primary-rgb), 0.24);
+}
+
+.level-path-marker {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-full);
+  color: var(--color-text-tertiary);
+  border: 1px dashed var(--color-border);
+  font-weight: 800;
+}
+
+.level-path-row.active .level-path-marker,
+.level-path-row.done .level-path-marker {
+  color: white;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  border-color: transparent;
+}
+
+.level-path-row strong,
+.level-path-row span {
+  display: block;
+}
+
+.level-path-row strong {
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+.level-path-row span {
+  color: var(--color-text-tertiary);
+  font-size: 0.75rem;
+}
+
+.xp-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.xp-action-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 58px;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--glass-surface-soft);
+  border: 1px solid var(--glass-border);
+}
+
+.xp-action-card svg {
+  color: var(--color-primary);
+}
+
+.xp-action-card span {
+  color: var(--color-text-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.xp-action-card strong {
+  color: var(--color-accent);
+  font-size: 0.88rem;
+}
+
+.badge-garden-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-4);
+}
+
+.badge-garden-item {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  min-height: 176px;
+  padding: var(--space-5) var(--space-4);
+  border-radius: var(--radius-xl);
+  background: var(--glass-surface-soft);
+  border: 1px solid var(--glass-border);
+  text-align: center;
+}
+
+.badge-garden-item.locked {
+  opacity: 0.68;
+}
+
+.badge-garden-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-full);
+  color: var(--color-text-tertiary);
+  background: rgba(107, 122, 107, 0.12);
+}
+
+.badge-garden-item.earned .badge-garden-icon {
+  color: var(--color-primary);
+  background: var(--color-primary-transparent);
+}
+
+.badge-garden-item strong {
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+.badge-garden-item span {
+  color: var(--color-text-tertiary);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+[data-theme="dark"] .daily-quest-row,
+[data-theme="dark"] .xp-action-card,
+[data-theme="dark"] .badge-garden-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 980px) {
+  .growth-summary-grid,
+  .growth-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .growth-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .growth-hero,
+  .growth-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .growth-level-orb {
+    width: 88px;
+    height: 88px;
+    border-radius: var(--radius-xl);
+  }
+
+  .growth-level-orb strong {
+    font-size: 2.2rem;
+  }
+
+  .daily-quest-row,
+  .level-path-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .daily-quest-reward,
+  .level-path-row .tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .xp-action-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,59 @@
+.islamic-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--glass-surface-soft);
+  border: 1px solid var(--glass-border);
+  transition: all var(--transition-fast);
+}
+
+.islamic-item:hover {
+  background: var(--glass-surface-strong);
+}
+
+.islamic-item.done {
+  background-color: var(--color-primary-transparent);
+  border-color: var(--color-primary);
+}
+
+.islamic-item.current {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-light);
+}
+
+.icon-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bg-primary-light { background-color: var(--color-primary-transparent); }
+.bg-secondary-light { background-color: var(--color-secondary-light); }
+.bg-accent-light { background-color: var(--color-accent-light); }
+
+.islamic-summary-card {
+  background:
+    linear-gradient(135deg, rgba(91, 140, 90, 0.14), rgba(45, 125, 111, 0.10)),
+    var(--glass-surface);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.islamic-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@media (max-width: 768px) {
+  .card[style*="grid-column: span 2"] {
+    grid-column: span 1 !important;
+  }
+}
